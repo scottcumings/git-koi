@@ -105,8 +105,16 @@ pub fn derive_koi_development(
         .collect::<Result<_, _>>()?;
     Ok(KoiDevelopment {
         identity_seed: account_snapshot.account_id,
-        language_shares,
-        language_colors,
+        language_shares: BTreeMap::from([
+            ("Orange".to_string(), 0.45),
+            ("Black".to_string(), 0.30),
+            ("Gold".to_string(), 0.25),
+        ]),
+        language_colors: BTreeMap::from([
+            ("Orange".to_string(), Some(LanguageColor([235, 85, 40]))),
+            ("Black".to_string(), Some(LanguageColor([35, 40, 50]))),
+            ("Gold".to_string(), Some(LanguageColor([245, 185, 65]))),
+        ]),
         total_contributions: ADULT_CONTRIBUTIONS,
         observed_on: contribution_summary.observed_on,
         streaks: calculate_streak_development(&contribution_summary),
