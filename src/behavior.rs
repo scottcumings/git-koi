@@ -48,7 +48,20 @@ const DAYS_PER_WEEK: usize = 7;
 /// and the koi darts at most one day a week beyond milestones. This reads no clock
 /// and changes no growth, colors, or marks.
 pub fn select_behavior(_koi_development: &KoiDevelopment) -> Behavior {
-    Behavior::Cruise
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    let roll = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .subsec_nanos() % 100;
+
+    match roll {
+        0..=59 => Behavior::Cruise,
+        60..=79 => Behavior::Dart,
+        80..=89 => Behavior::SurfaceFeeding,
+        90..=97 => Behavior::Rest,
+        _ => Behavior::DeepRest,
+    }
 }
 
 fn is_first_contribution_of_week(recent_activity: &RecentActivity) -> bool {
