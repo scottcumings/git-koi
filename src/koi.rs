@@ -94,7 +94,7 @@ pub fn derive_koi_development(
         .language_colors
         .as_ref()
         .ok_or(KoiDevelopmentError::MissingLanguageColors)?;
-    let language_colors = language_shares
+    let language_colors: BTreeMap<String, Option<LanguageColor>> = language_shares
         .keys()
         .map(|language_name| {
             recorded_colors
