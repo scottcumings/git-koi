@@ -107,7 +107,7 @@ pub fn derive_koi_development(
         identity_seed: account_snapshot.account_id,
         language_shares,
         language_colors,
-        total_contributions: contribution_summary.total_contributions,
+        total_contributions: MAX_GROWTH_CONTRIBUTIONS,
         observed_on: contribution_summary.observed_on,
         streaks: calculate_streak_development(&contribution_summary),
         recent_activity: measure_recent_activity(&contribution_summary),
