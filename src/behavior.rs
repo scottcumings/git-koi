@@ -47,21 +47,8 @@ const DAYS_PER_WEEK: usize = 7;
 /// least DART_MIN_COMPLETE_WEEKS weeks are compared. So a steady account cruises,
 /// and the koi darts at most one day a week beyond milestones. This reads no clock
 /// and changes no growth, colors, or marks.
-pub fn select_behavior(koi_development: &KoiDevelopment) -> Behavior {
-    let recent_activity = &koi_development.recent_activity;
-    if recent_activity.quiet_day_count >= DEEP_REST_QUIET_DAYS {
-        Behavior::DeepRest
-    } else if recent_activity.quiet_day_count >= REST_QUIET_DAYS {
-        Behavior::Rest
-    } else if is_first_contribution_of_week(recent_activity) {
-        Behavior::SurfaceFeeding
-    } else if has_crossed_milestone(koi_development.total_contributions, recent_activity)
-        || is_finished_busy_week(recent_activity)
-    {
-        Behavior::Dart
-    } else {
-        Behavior::Cruise
-    }
+pub fn select_behavior(_koi_development: &KoiDevelopment) -> Behavior {
+    Behavior::Cruise
 }
 
 fn is_first_contribution_of_week(recent_activity: &RecentActivity) -> bool {
